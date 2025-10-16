@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Recruiter - JobFinder</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/recruiter.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-briefcase"></i>
+                <h1>JobFinder</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" onclick="showLogin()">Login</button>
+                    <button class="btn btn-primary" onclick="showRegister()">Register</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="recruiter-hero">
+                <h2 class="recruiter-title">Find the Right Talent</h2>
+                <p class="recruiter-subtitle">Post jobs, hire freelancers, or find interns for your company</p>
+                
+                <div class="recruiter-tabs">
+                    <button class="tab-btn active" onclick="showTab('jobs')">
+                        <i class="fas fa-briefcase"></i>
+                        Post Jobs
+                    </button>
+                    <button class="tab-btn" onclick="showTab('freelancers')">
+                        <i class="fas fa-laptop-code"></i>
+                        Hire Freelancers
+                    </button>
+                    <button class="tab-btn" onclick="showTab('internships')">
+                        <i class="fas fa-graduation-cap"></i>
+                        Find Interns
+                    </button>
+                </div>
+            </div>
+
+            <!-- Post Jobs Tab Content -->
+            <div id="jobs-content" class="tab-content active">
+                <div class="content-header">
+                    <h3>Post a Job</h3>
+                    <button class="btn btn-primary" onclick="showPostJobModal()">
+                        <i class="fas fa-plus"></i> Post New Job
+                    </button>
+                </div>
+                <div class="posted-jobs"></div>
+            </div>
+
+            <!-- Hire Freelancers Tab Content -->
+            <div id="freelancers-content" class="tab-content">
+                <div class="content-header">
+                    <h3>Hire Freelancers</h3>
+                    <button class="btn btn-primary" onclick="showPostProjectModal()">
+                        <i class="fas fa-plus"></i> Post Project
+                    </button>
+                </div>
+                <div class="posted-projects">
+                    <!-- Project cards will appear here -->
+                </div>
+            </div>
+
+            <!-- Find Interns Tab Content -->
+            <div id="internships-content" class="tab-content">
+                <div class="content-header">
+                    <h3>Find Interns</h3>
+                    <button class="btn btn-primary" onclick="showPostInternshipModal()">
+                        <i class="fas fa-plus"></i> Post Internship
+                    </button>
+                </div>
+                <div class="posted-internships">
+                    <!-- Internship cards will appear here -->
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 JobFinder. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Register as Recruiter</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerCompany">Company Name</label>
+                    <input type="text" id="registerCompany" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Post Job Modal -->
+    <div id="postJobModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('postJobModal')">&times;</span>
+            <h2 id="jobModalTitle">Post a New Job</h2>
+            <form id="postJobForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobTitle">Job Title</label>
+                        <input type="text" id="jobTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobCompany">Company</label>
+                        <input type="text" id="jobCompany" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobLocation">Location</label>
+                        <input type="text" id="jobLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobSalary">Salary Range</label>
+                        <input type="text" id="jobSalary" placeholder="e.g., $50,000 - $70,000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="jobDescription">Job Description</label>
+                    <textarea id="jobDescription" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="jobRequirements">Requirements</label>
+                    <textarea id="jobRequirements" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="jobType">Job Type</label>
+                    <select id="jobType" required>
+                        <option value="full-time">Full-time</option>
+                        <option value="part-time">Part-time</option>
+                        <option value="contract">Contract</option>
+                        <option value="remote">Remote</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" id="jobModalButton">Post Job</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Post Project Modal -->
+    <div id="postProjectModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('postProjectModal')">&times;</span>
+            <h2>Post a Project</h2>
+            <form id="postProjectForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectTitle">Project Title</label>
+                        <input type="text" id="projectTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectBudget">Budget</label>
+                        <input type="text" id="projectBudget" placeholder="e.g., $500 - $1000" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="projectDuration">Duration</label>
+                        <input type="text" id="projectDuration" placeholder="e.g., 2-4 weeks" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectSkills">Required Skills</label>
+                        <input type="text" id="projectSkills" placeholder="e.g., React, Node.js, Design" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="projectDescription">Project Description</label>
+                    <textarea id="projectDescription" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Post Project</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Post Internship Modal -->
+    <div id="postInternshipModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('postInternshipModal')">&times;</span>
+            <h2>Post an Internship</h2>
+            <form id="postInternshipForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="internshipTitle">Internship Title</label>
+                        <input type="text" id="internshipTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="internshipCompany">Company</label>
+                        <input type="text" id="internshipCompany" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="internshipLocation">Location</label>
+                        <input type="text" id="internshipLocation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="internshipPay">Pay Rate</label>
+                        <input type="text" id="internshipPay" placeholder="e.g., $15/hour or Unpaid">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="internshipDescription">Description</label>
+                    <textarea id="internshipDescription" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="internshipDuration">Duration</label>
+                    <select id="internshipDuration" required>
+                        <option value="summer">Summer (3 months)</option>
+                        <option value="fall">Fall Semester</option>
+                        <option value="spring">Spring Semester</option>
+                        <option value="year-round">Year-round</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Post Internship</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/recruiter.js"></script>
+</body>
+</html>
